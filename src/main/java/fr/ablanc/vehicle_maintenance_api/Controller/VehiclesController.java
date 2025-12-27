@@ -4,19 +4,12 @@ import fr.ablanc.vehicle_maintenance_api.DTO.MaintenanceDTO;
 import fr.ablanc.vehicle_maintenance_api.DTO.VehicleDTO;
 import fr.ablanc.vehicle_maintenance_api.Mappers.MaintenanceMapper;
 import fr.ablanc.vehicle_maintenance_api.Mappers.VehicleMapper;
-import fr.ablanc.vehicle_maintenance_api.model.MaintenanceEntity;
-import fr.ablanc.vehicle_maintenance_api.model.MaintenanceType;
-import fr.ablanc.vehicle_maintenance_api.model.VehicleEntity;
-import fr.ablanc.vehicle_maintenance_api.repository.VehiclesRepository;
+import fr.ablanc.vehicle_maintenance_api.model.MaintenancesEntity;
+import fr.ablanc.vehicle_maintenance_api.model.VehiclesEntity;
 import fr.ablanc.vehicle_maintenance_api.service.MaintenanceService;
 import fr.ablanc.vehicle_maintenance_api.service.VehiclesService;
-import jakarta.persistence.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -48,14 +41,15 @@ public class VehiclesController {
     }
     @PostMapping("/vehicles")
     public VehicleDTO createVehicle(@RequestBody VehicleDTO vehicleDTO) {
-        VehicleEntity entity = vehicleMapper.toVehicleEntity(vehicleDTO); // On converti ce qu peut l'être
-        VehicleEntity saved = vehiclesService.createVehicle(entity);
+        VehiclesEntity entity = vehicleMapper.toVehicleEntity(vehicleDTO); // On converti ce qu peut l'être
+        VehiclesEntity saved = vehiclesService.createVehicle(entity);
         return vehicleMapper.toVehicleDTO(saved);
     }
-    @PostMapping("vehicules/{id}/maintenances")
-    public boolean addMaintenance(@PathVariable Long id, @RequestBody MaintenanceDTO maintenanceDTO){
-        maintenanceService.createMaintenance(id, maintenanceMapper.toMaintenanceEntity(maintenanceDTO));
-        return true;
+    @PostMapping("vehicles/{id}/maintenances")
+    public MaintenanceDTO addMaintenance(@PathVariable Long id, @RequestBody MaintenanceDTO maintenanceDTO){
+        MaintenancesEntity saved = maintenanceService.createMaintenance(id, maintenanceMapper.toMaintenanceEntity(maintenanceDTO)
+        );
+        return maintenanceMapper.toMaintenanceDTO(saved);
     }
 }
 

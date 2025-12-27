@@ -6,12 +6,12 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record MaintenanceDTO(
-        Long id,
         String description,
         BigDecimal mileage,
         LocalDate date,
         BigDecimal price,
-        MaintenanceType maintenanceType
+        MaintenanceType maintenanceType,
+        Long vehicleId
 
 ) {
 }

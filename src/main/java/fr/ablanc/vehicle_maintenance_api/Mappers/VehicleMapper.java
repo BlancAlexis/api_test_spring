@@ -2,31 +2,32 @@ package fr.ablanc.vehicle_maintenance_api.Mappers;
 
 
 import fr.ablanc.vehicle_maintenance_api.DTO.VehicleDTO;
-import fr.ablanc.vehicle_maintenance_api.model.VehicleEntity;
+import fr.ablanc.vehicle_maintenance_api.model.VehiclesEntity;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 
 @Component
 public class VehicleMapper {
-    public VehicleDTO toVehicleDTO(VehicleEntity vehicleEntity) {
+    public VehicleDTO toVehicleDTO(VehiclesEntity vehiclesEntity) {
         VehicleDTO vehicleDTO = new VehicleDTO(
-                vehicleEntity.getId(),
-                vehicleEntity.getBrand(),
-                vehicleEntity.getModel(),
-                vehicleEntity.getYearMonth().getYear(),
-                vehicleEntity.getMileage()
+                vehiclesEntity.getId(),
+                vehiclesEntity.getBrand(),
+                vehiclesEntity.getModel(),
+                vehiclesEntity.getYearMonth().getYear(),
+                vehiclesEntity.getMileage()
         );
         return vehicleDTO;
     }
 
-    public VehicleEntity toVehicleEntity(VehicleDTO dto){
-        VehicleEntity entity = new VehicleEntity();
-        entity.setBrand(dto.brand());
-        entity.setModel(dto.model());
-        entity.setYearMonth(LocalDate.ofEpochDay(dto.year()));
-        entity.setMileage(dto.mileage());
-        return entity;
+    public VehiclesEntity toVehicleEntity(VehicleDTO dto){
+        return new  VehiclesEntity.Builder()
+       .brand(dto.brand())
+       .model(dto.model())
+       .yearMonth(LocalDate.of(dto.year(), 1, 1))
+       .mileage(dto.mileage())
+                 .build();
+
     }
 
 }

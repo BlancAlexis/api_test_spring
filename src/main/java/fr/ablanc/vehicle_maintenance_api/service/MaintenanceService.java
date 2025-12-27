@@ -1,7 +1,7 @@
 package fr.ablanc.vehicle_maintenance_api.service;
 
-import fr.ablanc.vehicle_maintenance_api.model.MaintenanceEntity;
-import fr.ablanc.vehicle_maintenance_api.model.VehicleEntity;
+import fr.ablanc.vehicle_maintenance_api.model.MaintenancesEntity;
+import fr.ablanc.vehicle_maintenance_api.model.VehiclesEntity;
 import fr.ablanc.vehicle_maintenance_api.repository.MaintenancesRepository;
 import fr.ablanc.vehicle_maintenance_api.repository.VehiclesRepository;
 import org.springframework.stereotype.Service;
@@ -11,9 +11,9 @@ import java.util.List;
 //Service = UseCase Android
 public interface MaintenanceService{
 
-    public abstract List<MaintenanceEntity> getMaintenancesByVehicle(Long vehicleId);
+    public abstract List<MaintenancesEntity> getMaintenancesByVehicle(Long vehicleId);
 
-    public abstract MaintenanceEntity createMaintenance(Long vehicleId, MaintenanceEntity maintenance);
+    public abstract MaintenancesEntity createMaintenance(Long vehicleId, MaintenancesEntity maintenance);
 }
 @Service
 class MaintenanceServiceImpl implements MaintenanceService{
@@ -30,18 +30,17 @@ class MaintenanceServiceImpl implements MaintenanceService{
     }
 
     @Override
-    public List<MaintenanceEntity> getMaintenancesByVehicle(Long vehicleId) {
-        // Optionnel mais propre : vérifier l'existence du véhicule
-//        if (!vehicleRepository.existsById(vehicleId)) {
-//            throw new VehicleNotFoundException(vehicleId);
-//        }
+    public List<MaintenancesEntity> getMaintenancesByVehicle(Long vehicleId) {
+        if (!vehicleRepository.existsById(vehicleId)) {
+            //throw new VehicleNotFoundException(vehicleId);
+        }
         return maintenancesRepository.findByVehicleId(vehicleId);
     }
 
     @Override
-    public MaintenanceEntity createMaintenance(Long vehicleId, MaintenanceEntity maintenance) {
+    public MaintenancesEntity createMaintenance(Long vehicleId, MaintenancesEntity maintenance) {
 
-        VehicleEntity vehicle = vehicleRepository.findById(vehicleId)
+        VehiclesEntity vehicle = vehicleRepository.findById(vehicleId)
                 .orElseThrow(() -> new RuntimeException("Vehicle not found"));
 
         maintenance.setVehicle(vehicle);

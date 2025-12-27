@@ -1,16 +1,15 @@
 package fr.ablanc.vehicle_maintenance_api.service;
 
-import fr.ablanc.vehicle_maintenance_api.model.MaintenanceEntity;
-import fr.ablanc.vehicle_maintenance_api.model.VehicleEntity;
+import fr.ablanc.vehicle_maintenance_api.model.VehiclesEntity;
 import fr.ablanc.vehicle_maintenance_api.repository.VehiclesRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 public interface VehiclesService {
-    public abstract List<VehicleEntity> getVehicles();
+    public abstract List<VehiclesEntity> getVehicles();
 
-    public abstract VehicleEntity createVehicle(VehicleEntity vehicle);
+    public abstract VehiclesEntity createVehicle(VehiclesEntity vehicle);
 
 }
 @Service
@@ -22,12 +21,12 @@ class VehiclesServiceImpl implements VehiclesService {
         this.vehiclesRepository = vehiclesRepository;
     }
     @Override
-    public List<VehicleEntity> getVehicles() {
+    public List<VehiclesEntity> getVehicles() {
         return vehiclesRepository.findAll();
     }
 
     @Override
-    public VehicleEntity createVehicle(VehicleEntity vehicle) {
+    public VehiclesEntity createVehicle(VehiclesEntity vehicle) {
         return vehiclesRepository.save(vehicle);
     }
 }
