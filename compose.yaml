@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=vehicule_maintenance_database'
+      - 'POSTGRES_PASSWORD=password'
+      - 'POSTGRES_USER=damien'
+    ports:
+      - '5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # Montage du script d'initialisation
+      - ./mont:/docker-entrypoint-initdb.d
+      # Montage du CSV pour qu'il soit lisible par le script
+
+volumes:
+  - db_data:
+
+      # Pas fini
